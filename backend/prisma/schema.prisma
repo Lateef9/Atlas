@@ -1,9 +1,55 @@
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
   engineType = "library"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id          String   @id @default(uuid())
+  name        String
+  domain      String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  persons Person[]
+  news    News[]
+}
+
+model Person {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String
+  email     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id])
+  news      News[]
+}
+
+model News {
+  id          String    @id @default(uuid())
+  title       String
+  content     String
+  url         String
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id])
+  personId  String?
+  person    Person?  @relation(fields: [personId], references: [id])
+}
+
+model SearchHistory {
+  id           String   @id @default(uuid())
+  query        String
+  resultsCount Int      @default(0)
+  createdAt    DateTime @default(now())
 }
