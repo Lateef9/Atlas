@@ -1,9 +1,12 @@
-require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
+require('dotenv').config({
+  path: require('path').resolve(__dirname, '../.env'),
+});
 const express = require('express');
 const cors = require('cors');
 
 const healthRoutes = require('./routes/health.route');
 const plannerRoutes = require('./routes/planner.route');
+const discoveryRoutes = require('./routes/discovery.route');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -16,6 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 app.use('/health', healthRoutes);
 app.use('/planner', plannerRoutes);
+app.use('/discovery', discoveryRoutes);
 
 // 404 Handler
 app.use((req, res, next) => {
