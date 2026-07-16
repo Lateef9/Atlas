@@ -7,6 +7,7 @@ const cors = require('cors');
 const healthRoutes = require('./routes/health.route');
 const plannerRoutes = require('./routes/planner.route');
 const discoveryRoutes = require('./routes/discovery.route');
+const extractorRoutes = require('./routes/extractor.route');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/health', healthRoutes);
 app.use('/planner', plannerRoutes);
 app.use('/discovery', discoveryRoutes);
+app.use('/extractor', extractorRoutes);
 
 // 404 Handler
 app.use((req, res, next) => {
