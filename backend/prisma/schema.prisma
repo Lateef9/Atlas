@@ -15,6 +15,14 @@ model Company {
   markdown    String?
   linkedinUrl String?
   githubUrl   String?
+  
+  // Research fields
+  companySummary   String?
+  founderSummary   String?
+  interestingFacts String?
+  technologyStack  String?
+  matchReason      String?
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
