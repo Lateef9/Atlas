@@ -9,6 +9,7 @@ const plannerRoutes = require('./routes/planner.route');
 const discoveryRoutes = require('./routes/discovery.route');
 const extractorRoutes = require('./routes/extractor.route');
 const extractionAgentRoutes = require('./routes/extraction-agent.route');
+const newsAgentRoutes = require('./routes/news-agent.route');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -24,6 +25,7 @@ app.use('/planner', plannerRoutes);
 app.use('/discovery', discoveryRoutes);
 app.use('/extractor', extractorRoutes);
 app.use('/extraction-agent', extractionAgentRoutes);
+app.use('/news-agent', newsAgentRoutes);
 
 // 404 Handler
 app.use((req, res, next) => {
