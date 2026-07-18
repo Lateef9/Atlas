@@ -11,6 +11,7 @@ const extractorRoutes = require('./routes/extractor.route');
 const extractionAgentRoutes = require('./routes/extraction-agent.route');
 const newsAgentRoutes = require('./routes/news-agent.route');
 const researchAgentRoutes = require('./routes/research-agent.route');
+const searchRoutes = require('./routes/search.route');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -28,6 +29,7 @@ app.use('/extractor', extractorRoutes);
 app.use('/extraction-agent', extractionAgentRoutes);
 app.use('/news-agent', newsAgentRoutes);
 app.use('/research-agent', researchAgentRoutes);
+app.use('/search', searchRoutes);
 
 // 404 Handler
 app.use((req, res, next) => {

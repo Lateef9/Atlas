@@ -1,7 +1,7 @@
 const { getTavilyClient } = require('./tavily.client');
 const prisma = require('./prisma.service');
 
-async function runDiscovery(plannerOutput) {
+async function runDiscovery(plannerOutput, searchHistoryId = null) {
   const tvly = getTavilyClient();
 
   // Construct search query from planner output
@@ -30,13 +30,16 @@ async function runDiscovery(plannerOutput) {
     throw new Error('Failed to search the web using Tavily.');
   }
 
-  // Persist the search history
-  await prisma.searchHistory.create({
-    data: {
-      query: searchQuery,
-      resultsCount: searchResults.length,
-    },
-  });
+  // If no searchHistoryId passed, we can still persist local search history for backward compatibility
+  if (!searchHistoryId) {
+    const history = await prisma.searchHistory.create({
+      data: {
+        query: searchQuery,
+        resultsCount: searchResults.length,
+      },
+    });
+    searchHistoryId = history.id;
+  }
 
   // Map results and persist raw results to the database as Companies
   const companies = [];
@@ -51,6 +54,7 @@ async function runDiscovery(plannerOutput) {
         name: companyName,
         domain: website,
         description: description,
+        searchHistoryId: searchHistoryId,
       },
     });
 
